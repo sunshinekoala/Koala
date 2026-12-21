@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fish Club | Moonlit Stitches</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root {
+      --navy: #0b1d3a;
+      --navy-light: #152c52;
+      --sky: #4f8ef7;
+      --sky-hover: #3574e2;
+      --sky-pale: #dff2fe;
+      --ice: #f4f9ff;
+      --white: #ffffff;
+      --text: #16243d;
+      --muted: #5a6b87;
+      --border: #d5e6f7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--ice);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 0.95rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 2px solid var(--sky);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--sky-pale);
+      background: var(--sky-pale);
+    }
+
+    .brand span { color: #8cc4ff; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #dcebff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding-bottom: 0.2rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--white);
+      border-bottom-color: var(--sky);
+    }
+
+    main { flex: 1; padding: 2.5rem 5%; }
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    .club-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .box-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--sky);
+      border-radius: 14px;
+      padding: 1.75rem;
+      box-shadow: 0 8px 20px rgba(11, 29, 58, 0.05);
+    }
+
+    .box-tag {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 800;
+      color: var(--sky-hover);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .navy-pill {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .members-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .members-header h2 { font-size: 1.2rem; color: var(--navy); }
+
+    .member-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .member-row {
+      background: var(--ice);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .badge-admin {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .badge-you {
+      background: var(--sky-pale);
+      color: var(--navy);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .club-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 1.75rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-top: 5px solid var(--sky);
+      box-shadow: 0 8px 20px rgba(11, 29, 58, 0.08);
+    }
+
+    .club-banner h1 { font-size: 1.85rem; margin-bottom: 0.25rem; }
+    .club-banner p { color: #d6e7ff; font-size: 0.95rem; }
+
+    .btn {
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-sky { background: var(--sky); color: var(--white); }
+    .btn-sky:hover { background: var(--sky-hover); transform: translateY(-1px); }
+    .btn-sky:disabled { background: #94a3b8; cursor: default; transform: none; }
+    .btn-soft { background: var(--sky-pale); color: var(--navy); }
+    .btn-soft:hover { background: #c5e6fd; }
+    .btn-sm { padding: 0.5rem 0.95rem; font-size: 0.84rem; border-radius: 6px; }
+
+    .two-col-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .box-card h3 { color: var(--navy); font-size: 1.2rem; margin-bottom: 0.75rem; }
+
+    .announcement-item {
+      background: var(--ice);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--sky);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.94rem;
+    }
+
+    .announcement-date {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 0.3rem;
+    }
+
+    .challenge-box {
+      background: var(--sky-pale);
+      border: 1px solid #b8dcfa;
+      border-radius: 8px;
+      padding: 0.95rem 1rem;
+      color: var(--navy);
+      font-size: 0.94rem;
+      margin-bottom: 1rem;
+    }
+
+    .admin-card {
+      display: none;
+      background: var(--sky-pale);
+      border: 1px solid #b8dcfa;
+      border-top: 5px solid var(--navy);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .admin-card h3 { color: var(--navy); font-size: 1.1rem; margin-bottom: 0.75rem; }
+
+    .admin-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .form-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid #b8dcfa;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: var(--white);
+      color: var(--text);
+    }
+
+    .form-input:focus { outline: none; border-color: var(--sky); }
+
+    .chat-feed {
+      background: var(--ice);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      height: 270px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .chat-bubble {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      max-width: 85%;
+    }
+
+    .chat-bubble.admin {
+      border-left: 4px solid var(--navy);
+    }
+
+    .chat-sender {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 0.65rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 29, 58, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--white);
+      border-top: 5px solid var(--sky);
+      border-radius: 12px;
+      max-width: 460px;
+      width: 100%;
+      padding: 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-box h3 { color: var(--navy); font-size: 1.35rem; margin-bottom: 0.5rem; }
+    .modal-box p { color: var(--muted); font-size: 0.94rem; margin-bottom: 1.1rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.9rem; }
+    .form-group label { font-size: 0.85rem; font-weight: 700; color: var(--navy); }
+    .err-msg { color: #b91c1c; font-size: 0.84rem; font-weight: 700; margin-bottom: 0.75rem; display: none; }
+
+    footer {
+      text-align: center;
+      padding: 1.85rem 5%;
+      background: var(--navy);
+      color: #9bc5f8;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .club-grid, .two-col-cards { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      header { flex-direction: column; gap: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="Moonlit Stitches Logo" />
+      <div>Moonlit <span>Stitches</span></div>
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="collections.html">Collections</a>
+      <a href="rewards.html">Moonbeam Rewards</a>
+      <a href="about.html">About Us</a>
+      <a href="account.html">Account <span id="navCartCount"></span></a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="club-grid" id="clubWorkspace" style="display:none;">
+
+        <aside class="box-card">
+          <div class="members-header">
+            <h2>Members</h2>
+            <span class="navy-pill" id="memberCountBadge">1</span>
+          </div>
+          <ul class="member-list" id="memberList"></ul>
+        </aside>
+
+        <section class="right-stack">
+          <div class="club-banner">
+            <div>
+              <h1>Fish Club</h1>
+              <p>Exclusive lounge for Fish Club members &bull; 1-Club Membership Active</p>
+            </div>
+            <a href="index.html" class="btn btn-sm btn-soft">&larr; Back to Home</a>
+          </div>
+
+          <div class="admin-card" id="adminPanel">
+            <span class="box-tag">Admin Controls</span>
+            <h3>Post Announcement or Update Weekly Challenge</h3>
+            <div class="admin-row">
+              <select id="adminType" class="form-input" style="max-width:210px;">
+                <option value="announcement">New Announcement</option>
+                <option value="challenge">New Weekly Challenge</option>
+              </select>
+              <input type="text" id="adminInput" class="form-input" placeholder="Type update for Fish Club..." />
+              <button type="button" class="btn btn-sm btn-sky" onclick="publishAdminPost()">Publish</button>
+            </div>
+          </div>
+
+          <div class="two-col-cards">
+            <div class="box-card">
+              <span class="box-tag">Club News</span>
+              <h3>Announcements</h3>
+              <div id="announcementsContainer"></div>
+            </div>
+
+            <div class="box-card">
+              <span class="box-tag">Earn Moonbeams</span>
+              <h3>Weekly Challenge</h3>
+              <div class="challenge-box" id="weeklyChallengeBox">
+                Design your dream Jellyfish Duo Keychain color combo (ocean blue, pastel pink, or seafoam) and share it in the club chat! (+50 Moonbeams)
+              </div>
+              <button type="button" class="btn btn-sm btn-sky" id="claimChallengeBtn" onclick="completeWeeklyChallenge()">Complete Challenge (+50 Moonbeams)</button>
+            </div>
+          </div>
+
+          <div class="box-card">
+            <span class="box-tag">Community</span>
+            <h3>Fish Club Member Chat</h3>
+            <div class="chat-feed" id="chatFeed"></div>
+            <form class="chat-form" onsubmit="sendMessage(event)">
+              <input type="text" id="chatInput" class="form-input" placeholder="Chat with fellow Fish Club members..." required />
+              <button type="submit" class="btn btn-sm btn-sky">Send</button>
+            </form>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="accountModal">
+    <div class="modal-box">
+      <span class="box-tag">Moonlit Account</span>
+      <h3>Set Up Your Club Profile</h3>
+      <p>Create your account once to chat in clubs and save your Moonbeams across the site.</p>
+      <form onsubmit="createAccountFromClub(event)">
+        <div class="form-group">
+          <label for="setupUser">Chat Username</label>
+          <input type="text" id="setupUser" class="form-input" placeholder="e.g., Sunshine koala" required />
+        </div>
+        <div class="form-group">
+          <label for="setupMail">Gmail Address</label>
+          <input type="email" id="setupMail" class="form-input" placeholder="yourname@gmail.com" required />
+        </div>
+        <div class="form-group">
+          <label for="setupPass">Strong Password</label>
+          <input type="password" id="setupPass" class="form-input" placeholder="Min 8 chars, 1 uppercase, 1 number" required />
+        </div>
+        <div class="err-msg" id="setupErr"></div>
+        <button type="submit" class="btn btn-sky" style="width:100%;">Save &amp; Enter Club</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="deniedModal">
+    <div class="modal-box">
+      <span class="box-tag">1 Club Limit</span>
+      <h3>Members Only: Fish Club</h3>
+      <p id="deniedText">You can only visit the club you joined on the Home page.</p>
+      <a href="index.html" class="btn btn-sky" style="width:100%; text-align:center;">Return to Home</a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Moonlit Stitches &bull; Made for pets, made for you.
+  </footer>
+
+  <script>
+    var CLUB_NAME = 'Fish Club';
+    var ADMIN_EMAIL = 'sunshinekoala2016@gmail.com';
+
+    function getAccount() {
+      try {
+        return JSON.parse(localStorage.getItem('moonlitAccount') || 'null');
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function updateNavCartBadge() {
+      try {
+        var cart = JSON.parse(localStorage.getItem('moonlitCart') || '[]');
+        var badge = document.getElementById('navCartCount');
+        if (badge) badge.textContent = cart.length > 0 ? '(' + cart.length + ')' : '';
+      } catch (e) {}
+    }
+
+    function initClub() {
+      updateNavCartBadge();
+      var account = getAccount();
+      var isLoggedOut = localStorage.getItem('moonlitLoggedOut') === 'true';
+
+      if (!account || !account.email || isLoggedOut) {
+        document.getElementById('accountModal').classList.add('open');
+        return;
+      }
+
+      var isAdmin = account.email.trim().toLowerCase() === ADMIN_EMAIL;
+      var activeClub = localStorage.getItem('moonlitActiveClub') || '';
+
+      if (!isAdmin && activeClub !== CLUB_NAME) {
+        document.getElementById('deniedText').textContent = activeClub
+          ? 'You are currently a member of ' + activeClub + '. Members can only visit their own club!'
+          : 'You have not joined ' + CLUB_NAME + ' yet. Click "Join Club" on ' + CLUB_NAME + ' on the Home page first!';
+        document.getElementById('deniedModal').classList.add('open');
+        return;
+      }
+
+      document.getElementById('clubWorkspace').style.display = 'grid';
+      if (isAdmin) {
+        document.getElementById('adminPanel').style.display = 'block';
+      }
+
+      renderMembers(account);
+      renderAnnouncements();
+      renderChallenge();
+      renderChat();
+    }
+
+    function createAccountFromClub(e) {
+      e.preventDefault();
+      var username = document.getElementById('setupUser').value.trim();
+      var email = document.getElementById('setupMail').value.trim();
+      var password = document.getElementById('setupPass').value;
+      var err = document.getElementById('setupErr');
+      err.style.display = 'none';
+
+      var strongRegex = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
+      if (!strongRegex.test(password)) {
+        err.textContent = 'Password must be at least 8 characters with 1 uppercase letter and 1 number.';
+        err.style.display = 'block';
+        return;
+      }
+
+      var acc = {
+        username: username,
+        email: email,
+        password: password,
+        moonbeams: Number(localStorage.getItem('moonbeams') || 0)
+      };
+      localStorage.setItem('moonlitAccount', JSON.stringify(acc));
+      localStorage.removeItem('moonlitLoggedOut');
+      document.getElementById('accountModal').classList.remove('open');
+      initClub();
+    }
+
+    function renderMembers(account) {
+      var key = 'clubMembers_' + CLUB_NAME;
+      var members = JSON.parse(localStorage.getItem(key) || '[]');
+      if (members.length === 0) {
+        members.push({ username: 'Moonlit Founder', email: ADMIN_EMAIL });
+      }
+      if (!members.some(function(m) { return m.email.toLowerCase() === account.email.toLowerCase(); })) {
+        members.push({ username: account.username, email: account.email });
+      }
+      localStorage.setItem(key, JSON.stringify(members));
+
+      var list = document.getElementById('memberList');
+      list.innerHTML = members.map(function(m) {
+        var badges = '';
+        if (m.email.toLowerCase() === ADMIN_EMAIL) badges += '<span class="badge-admin">Admin</span> ';
+        if (m.email.toLowerCase() === account.email.toLowerCase()) badges += '<span class="badge-you">You</span>';
+        return '<li class="member-row"><span>' + m.username + '</span><div>' + badges + '</div></li>';
+      }).join('');
+      document.getElementById('memberCountBadge').textContent = members.length;
+    }
+
+    function renderAnnouncements() {
+      var key = 'clubAnnouncements_' + CLUB_NAME;
+      var items = JSON.parse(localStorage.getItem(key) || 'null') || [
+        { text: 'Welcome to Fish Club! Check out Pair 04 (Jellyfish Duo Keychains) on the 8 Twinning Pairs page.', date: 'Pinned by Moonlit Stitches' }
+      ];
+      document.getElementById('announcementsContainer').innerHTML = items.map(function(item) {
+        return '<div class="announcement-item"><div>' + item.text + '</div><div class="announcement-date">' + item.date + '</div></div>';
+      }).join('');
+    }
+
+    function renderChallenge() {
+      var saved = localStorage.getItem('clubChallenge_' + CLUB_NAME);
+      if (saved) document.getElementById('weeklyChallengeBox').textContent = saved;
+      if (localStorage.getItem('challengeClaimed_' + CLUB_NAME)) {
+        var btn = document.getElementById('claimChallengeBtn');
+        btn.textContent = 'Completed (+50 Moonbeams Claimed)';
+        btn.disabled = true;
+      }
+    }
+
+    function publishAdminPost() {
+      var type = document.getElementById('adminType').value;
+      var text = document.getElementById('adminInput').value.trim();
+      if (!text) return;
+
+      if (type === 'announcement') {
+        var key = 'clubAnnouncements_' + CLUB_NAME;
+        var items = JSON.parse(localStorage.getItem(key) || 'null') || [
+          { text: 'Welcome to Fish Club! Check out Pair 04 (Jellyfish Duo Keychains) on the 8 Twinning Pairs page.', date: 'Pinned by Moonlit Stitches' }
+        ];
+        items.unshift({ text: text, date: 'Admin • ' + new Date().toLocaleDateString() });
+        localStorage.setItem(key, JSON.stringify(items));
+        renderAnnouncements();
+      } else {
+        localStorage.setItem('clubChallenge_' + CLUB_NAME, text);
+        localStorage.removeItem('challengeClaimed_' + CLUB_NAME);
+        var btn = document.getElementById('claimChallengeBtn');
+        btn.textContent = 'Complete Challenge (+50 Moonbeams)';
+        btn.disabled = false;
+        renderChallenge();
+      }
+      document.getElementById('adminInput').value = '';
+    }
+
+    function completeWeeklyChallenge() {
+      if (localStorage.getItem('challengeClaimed_' + CLUB_NAME)) return;
+      var acc = getAccount();
+      var total = Number(localStorage.getItem('moonbeams') || acc.moonbeams || 0) + 50;
+      localStorage.setItem('moonbeams', total);
+      acc.moonbeams = total;
+      localStorage.setItem('moonlitAccount', JSON.stringify(acc));
+      localStorage.setItem('challengeClaimed_' + CLUB_NAME, 'true');
+      renderChallenge();
+    }
+
+    function renderChat() {
+      var key = 'clubChat_' + CLUB_NAME;
+      var msgs = JSON.parse(localStorage.getItem(key) || 'null') || [
+        { sender: 'Moonlit Founder', isAdmin: true, text: 'Welcome to Fish Club! Share your favorite aquatic crochet ideas below.' }
+      ];
+      var feed = document.getElementById('chatFeed');
+      feed.innerHTML = msgs.map(function(m) {
+        return '<div class="chat-bubble ' + (m.isAdmin ? 'admin' : '') + '">' +
+          '<div class="chat-sender"><span>' + m.sender + '</span>' + (m.isAdmin ? '<span class="badge-admin">Admin</span>' : '') + '</div>' +
+          '<div>' + m.text + '</div>' +
+        '</div>';
+      }).join('');
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function sendMessage(e) {
+      e.preventDefault();
+      var input = document.getElementById('chatInput');
+      var text = input.value.trim();
+      if (!text) return;
+
+      var acc = getAccount();
+      var isAdmin = acc.email.trim().toLowerCase() === ADMIN_EMAIL;
+      var key = 'clubChat_' + CLUB_NAME;
+      var msgs = JSON.parse(localStorage.getItem(key) || 'null') || [
+        { sender: 'Moonlit Founder', isAdmin: true, text: 'Welcome to Fish Club! Share your favorite aquatic crochet ideas below.' }
+      ];
+      msgs.push({ sender: acc.username, isAdmin: isAdmin, text: text });
+      localStorage.setItem(key, JSON.stringify(msgs));
+      input.value = '';
+      renderChat();
+    }
+
+    initClub();
+  </script>
+</body>
+</html>

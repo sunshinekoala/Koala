@@ -1,0 +1,774 @@
+x<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moonlit Stitches | Made for pets, made for you.</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root {
+      --navy: #0b1d3a;
+      --navy-light: #152c52;
+      --sky: #4f8ef7;
+      --sky-hover: #3574e2;
+      --sky-pale: #dff2fe;
+      --ice: #f4f9ff;
+      --white: #ffffff;
+      --text: #16243d;
+      --muted: #5a6b87;
+      --border: #d5e6f7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 0.95rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 2px solid var(--sky);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--sky-pale);
+      background: var(--sky-pale);
+    }
+
+    .brand span { color: #8cc4ff; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #dcebff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding-bottom: 0.2rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--white);
+      border-bottom-color: var(--sky);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      padding: 4.5rem 5%;
+    }
+
+    .hero-grid {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero h1 { font-size: 2.65rem; line-height: 1.15; margin-bottom: 1rem; }
+    .hero p { font-size: 1.15rem; color: #d6e7ff; margin-bottom: 1.85rem; max-width: 560px; }
+
+    .btn {
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-sky { background: var(--sky); color: var(--white); }
+    .btn-sky:hover { background: var(--sky-hover); transform: translateY(-1px); }
+
+    .btn-outline {
+      border: 2px solid #8cc4ff;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      margin-left: 0.65rem;
+    }
+
+    .btn-outline:hover { background: #ffffff; color: var(--navy); }
+
+    .btn-sm { padding: 0.45rem 0.85rem; font-size: 0.82rem; border-radius: 6px; }
+    .btn-soft { background: var(--sky-pale); color: var(--navy); }
+    .btn-soft:hover { background: #c5e6fd; }
+    .btn-locked { background: #e2e8f0; color: #64748b; cursor: not-allowed; }
+
+    .hero-visual {
+      background: rgba(223, 242, 254, 0.08);
+      border: 1px solid rgba(140, 196, 255, 0.3);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .hero-visual img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--sky-pale);
+      background: var(--sky-pale);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-visual p { margin: 0; font-size: 0.95rem; color: #bfe0ff; font-weight: 600; }
+
+    section { padding: 4rem 5%; }
+    .ice-bg { background: var(--ice); }
+    .container { max-width: 1080px; margin: 0 auto; }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem;
+    }
+
+    .box-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--sky);
+      border-radius: 14px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 20px rgba(11, 29, 58, 0.05);
+    }
+
+    .box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      gap: 0.5rem;
+    }
+
+    .box-tag {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 800;
+      color: var(--sky-hover);
+      display: block;
+    }
+
+    .navy-pill {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .box-card h2 { font-size: 1.5rem; color: var(--navy); margin-bottom: 0.6rem; }
+    .box-card > div > p { color: var(--muted); font-size: 0.96rem; margin-bottom: 1.25rem; }
+
+    .item-list { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.25rem; }
+
+    .item-row {
+      background: var(--ice);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .item-top strong { color: var(--navy); font-size: 0.98rem; }
+
+    .item-sub-input {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+      display: none;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .item-sub-input.open { display: flex; }
+
+    .item-sub-input input {
+      flex: 1;
+      min-width: 170px;
+      padding: 0.48rem 0.7rem;
+      border: 1px solid #b8dcfa;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    .item-sub-input input:focus { outline: none; border-color: var(--sky); }
+
+    .box-note {
+      font-size: 0.86rem;
+      color: var(--navy);
+      font-weight: 600;
+      background: var(--sky-pale);
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      border-left: 3px solid var(--sky);
+      margin-top: 0.5rem;
+    }
+
+    .cart-toast {
+      font-size: 0.82rem;
+      color: var(--sky-hover);
+      font-weight: 700;
+      margin-top: 0.4rem;
+      display: none;
+    }
+
+    /* Clubs List */
+    .club-list { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 0.5rem; }
+
+    .club-row {
+      background: var(--ice);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .club-info strong { display: block; color: var(--navy); font-size: 1rem; }
+    .club-info small { color: var(--muted); font-size: 0.84rem; font-weight: 600; }
+    .club-actions { display: flex; gap: 0.5rem; }
+
+    /* Month's Special Events */
+    .event-list { display: flex; flex-direction: column; gap: 0.95rem; }
+
+    .event-card {
+      background: var(--ice);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .event-meta-top {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .event-pill {
+      background: var(--sky-pale);
+      color: var(--navy);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .event-date { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .event-card strong { display: block; color: var(--navy); font-size: 1.02rem; }
+    .event-reward { color: var(--sky-hover); font-size: 0.86rem; font-weight: 700; }
+
+    /* Modal Popup */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 29, 58, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--white);
+      border-top: 5px solid var(--sky);
+      border-radius: 12px;
+      max-width: 500px;
+      width: 100%;
+      padding: 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-box h3 { color: var(--navy); font-size: 1.4rem; margin-bottom: 0.65rem; }
+    .modal-box p { color: var(--text); font-size: 0.96rem; margin-bottom: 1rem; }
+
+    .result-box {
+      background: var(--sky-pale);
+      border: 1px solid var(--sky);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+      color: var(--navy);
+      font-size: 0.92rem;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.85rem 5%;
+      background: var(--navy);
+      color: #9bc5f8;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .hub-grid { grid-template-columns: 1fr; }
+      .hero-grid { text-align: center; }
+      .hero p { margin-left: auto; margin-right: auto; }
+    }
+
+    @media (max-width: 640px) {
+      header { flex-direction: column; gap: 0.75rem; }
+      .hero h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="Moonlit Stitches Logo" />
+      <div>Moonlit <span>Stitches</span></div>
+    </a>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="collections.html">Collections</a>
+      <a href="rewards.html">Moonbeam Rewards</a>
+      <a href="about.html">About Us</a>
+      <a href="account.html">Account <span id="navCartCount"></span></a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <h1>Moonlit Stitches</h1>
+          <p>Made for pets, made for you.</p>
+          <div>
+            <a class="btn btn-sky" href="collections.html">Explore Collections</a>
+            <a class="btn btn-outline" href="rewards.html">Moonbeam Store</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="logo.png" alt="Moonlit Stitches" />
+          <p>Moonlit Stitches Studio</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="ice-bg">
+      <div class="container">
+        <div class="hub-grid">
+
+          <!-- BOX 1: Store Link Box -->
+          <div class="box-card">
+            <div>
+              <div class="box-header">
+                <span class="box-tag">Official Store</span>
+              </div>
+              <h2>Moonlit Stitches Store</h2>
+              <p>Browse all our handmade crochet creations, explore twinning sets, or submit a bespoke request directly through our order form.</p>
+              <div class="item-list">
+                <div class="item-row">
+                  <div class="item-top">
+                    <strong>Starlight Bag Charm + Scrunchie</strong>
+                    <span style="color: var(--sky-hover); font-weight: 700; font-size: 0.85rem;">Featured Drop</span>
+                  </div>
+                </div>
+                <div class="item-row">
+                  <div class="item-top">
+                    <strong>Twinning Set Saver (8 Matching Pairs)</strong>
+                    <a href="twinning-sets.html" class="btn btn-sm btn-soft">View 8 Pairs &rarr;</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <a class="btn btn-sky" href="collections.html">Go to Store &rarr;</a>
+            </div>
+          </div>
+
+          <!-- BOX 2: Spotlight -->
+          <div class="box-card">
+            <div>
+              <div class="box-header">
+                <span class="box-tag">Spotlight</span>
+              </div>
+              <h2>Spotlight</h2>
+              <div class="item-list">
+
+                <div class="item-row">
+                  <div class="item-top">
+                    <strong>Bag charms</strong>
+                    <button class="btn btn-sm btn-sky" onclick="toggleBagCharmInput()">Add to Cart</button>
+                  </div>
+                  <div id="bagCharmBox" class="item-sub-input">
+                    <input type="text" id="bagCharmText" placeholder="Type what bag charm you want..." />
+                    <button class="btn btn-sm btn-sky" onclick="confirmBagCharm()">Save to Cart</button>
+                  </div>
+                  <div id="bagCharmToast" class="cart-toast">Added to your cart!</div>
+                </div>
+
+                <div class="item-row">
+                  <div class="item-top">
+                    <strong>Dinosaur (ankylosaurus)</strong>
+                    <button class="btn btn-sm btn-sky" onclick="addDirectItem('Dinosaur (ankylosaurus)', 'dinoToast')">Add to Cart</button>
+                  </div>
+                  <div id="dinoToast" class="cart-toast">Added to your cart!</div>
+                </div>
+
+                <div class="item-row">
+                  <div class="item-top">
+                    <strong>Jelly fish or octopus</strong>
+                    <button class="btn btn-sm btn-sky" onclick="toggleSeaChoice()">Add to Cart</button>
+                  </div>
+                  <div id="seaChoiceBox" class="item-sub-input">
+                    <button class="btn btn-sm btn-soft" onclick="confirmSeaItem('Jellyfish')">Choose Jellyfish</button>
+                    <button class="btn btn-sm btn-soft" onclick="confirmSeaItem('Octopus')">Choose Octopus</button>
+                  </div>
+                  <div id="seaToast" class="cart-toast">Added to your cart!</div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="box-note">
+              If you want any of these, add to cart and click submit in your cart.
+            </div>
+          </div>
+
+          <!-- BOX 3: Moonlit Pet Clubs -->
+          <div class="box-card">
+            <div>
+              <div class="box-header">
+                <span class="box-tag">Community Clubs</span>
+                <span class="navy-pill">Join 1 Club Only</span>
+              </div>
+              <h2>Moonlit Pet Clubs</h2>
+              <p>Pick one club to join for exclusive pet crochet drops, challenges, and bonus Moonbeams! Click <strong>Leave Club</strong> anytime if you want to switch.</p>
+              <div class="club-list">
+                <!-- Dog Club -->
+                <div class="club-row">
+                  <div class="club-info">
+                    <strong>Dog Club</strong>
+                    <small id="count-Dog Club">0 members</small>
+                  </div>
+                  <div class="club-actions">
+                    <a class="btn btn-sm btn-soft" href="dog-club.html">Visit Club</a>
+                    <button id="joinBtn-Dog Club" class="btn btn-sm btn-sky" onclick="joinClub('Dog Club')">Join Club</button>
+                  </div>
+                </div>
+
+                <!-- Cat Club -->
+                <div class="club-row">
+                  <div class="club-info">
+                    <strong>Cat Club</strong>
+                    <small id="count-Cat Club">0 members</small>
+                  </div>
+                  <div class="club-actions">
+                    <a class="btn btn-sm btn-soft" href="cat-club.html">Visit Club</a>
+                    <button id="joinBtn-Cat Club" class="btn btn-sm btn-sky" onclick="joinClub('Cat Club')">Join Club</button>
+                  </div>
+                </div>
+
+                <!-- Fish Club -->
+                <div class="club-row">
+                  <div class="club-info">
+                    <strong>Fish Club</strong>
+                    <small id="count-Fish Club">0 members</small>
+                  </div>
+                  <div class="club-actions">
+                    <a class="btn btn-sm btn-soft" href="fish-club.html">Visit Club</a>
+                    <button id="joinBtn-Fish Club" class="btn btn-sm btn-sky" onclick="joinClub('Fish Club')">Join Club</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BOX 4: Month's Special Events & Competitions -->
+          <div class="box-card">
+            <div>
+              <div class="box-header">
+                <span class="box-tag">Month&rsquo;s Special</span>
+                <span class="navy-pill">January</span>
+              </div>
+              <h2>Month&rsquo;s Special Events &amp; Competitions</h2>
+              <p>Click Details on any event below to view instructions or competition results.</p>
+
+              <div class="event-list">
+                <div class="event-card">
+                  <div>
+                    <div class="event-meta-top">
+                      <span class="event-pill">Competition</span>
+                      <span class="event-date">Ends Jan 10</span>
+                    </div>
+                    <strong>Starlight Pet Feature</strong>
+                    <span class="event-reward">Win 100 Moonbeams</span>
+                  </div>
+                  <button class="btn btn-sm btn-soft" onclick="openEventModal('pet-feature')">Details</button>
+                </div>
+
+                <div class="event-card">
+                  <div>
+                    <div class="event-meta-top">
+                      <span class="event-pill">Live Workshop</span>
+                      <span class="event-date">Jan 3 &middot; 6:00 PM</span>
+                    </div>
+                    <strong>Winter Charm Stitch-Along</strong>
+                    <span class="event-reward">+150 Moonbeams</span>
+                  </div>
+                  <button class="btn btn-sm btn-soft" onclick="openEventModal('stitch-along')">Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="infoModal" class="modal-backdrop" onclick="closeModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 id="modalTitle">Title</h3>
+      <p id="modalDesc">Description</p>
+      <div id="modalResult" class="result-box" style="display: none;"></div>
+      <div class="modal-footer">
+        <button class="btn btn-sm btn-soft" onclick="document.getElementById('infoModal').classList.remove('open')">Close</button>
+        <a id="modalActionBtn" class="btn btn-sm btn-sky" href="account.html">Go to Account &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Moonlit Stitches &bull; Made for pets, made for you.
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      function getCart() {
+        try {
+          return JSON.parse(localStorage.getItem('moonlitCart') || '[]');
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function updateNavCartBadge() {
+        var count = getCart().length;
+        var badge = document.getElementById('navCartCount');
+        if (badge) {
+          badge.textContent = count > 0 ? '(' + count + ')' : '';
+        }
+      }
+
+      window.saveToCart = function(itemName, customNote) {
+        var cart = getCart();
+        cart.push({
+          name: itemName,
+          note: customNote || '',
+          addedAt: new Date().toLocaleDateString()
+        });
+        localStorage.setItem('moonlitCart', JSON.stringify(cart));
+        updateNavCartBadge();
+      };
+
+      window.showToast = function(toastId, message) {
+        var el = document.getElementById(toastId);
+        if (!el) return;
+        el.textContent = message;
+        el.style.display = 'block';
+        setTimeout(function() { el.style.display = 'none'; }, 3000);
+      };
+
+      window.toggleBagCharmInput = function() {
+        var box = document.getElementById('bagCharmBox');
+        if (box) box.classList.toggle('open');
+        var txt = document.getElementById('bagCharmText');
+        if (txt) txt.focus();
+      };
+
+      window.confirmBagCharm = function() {
+        var txt = document.getElementById('bagCharmText');
+        var note = txt ? txt.value.trim() : '';
+        if (!note) {
+          alert('Please type what bag charm you want first!');
+          return;
+        }
+        window.saveToCart('Bag charm', note);
+        txt.value = '';
+        document.getElementById('bagCharmBox').classList.remove('open');
+        window.showToast('bagCharmToast', 'Added "Bag charm (' + note + ')" to your cart!');
+      };
+
+      window.addDirectItem = function(name, toastId) {
+        window.saveToCart(name, '');
+        window.showToast(toastId, 'Added "' + name + '" to your cart!');
+      };
+
+      window.toggleSeaChoice = function() {
+        var box = document.getElementById('seaChoiceBox');
+        if (box) box.classList.toggle('open');
+      };
+
+      window.confirmSeaItem = function(choice) {
+        window.saveToCart('Jelly fish or octopus (' + choice + ')', choice);
+        document.getElementById('seaChoiceBox').classList.remove('open');
+        window.showToast('seaToast', 'Added "' + choice + '" to your cart!');
+      };
+
+      /* ========== ONE CLUB ONLY + LEAVE CLUB LOGIC ========== */
+      var clubs = ['Dog Club', 'Cat Club', 'Fish Club'];
+
+      function getActiveClub() {
+        return localStorage.getItem('moonlitActiveClub') || '';
+      }
+
+      function renderClubCounts() {
+        var activeClub = getActiveClub();
+        for (var i = 0; i < clubs.length; i++) {
+          var club = clubs[i];
+          var isMember = (activeClub === club);
+          var countEl = document.getElementById('count-' + club);
+          var btnEl = document.getElementById('joinBtn-' + club);
+
+          if (countEl) {
+            countEl.textContent = isMember ? '1 member' : '0 members';
+          }
+
+          if (btnEl) {
+            if (isMember) {
+              btnEl.textContent = 'Leave Club';
+              btnEl.className = 'btn btn-sm btn-soft';
+            } else if (activeClub !== '') {
+              btnEl.textContent = '1 Club Limit';
+              btnEl.className = 'btn btn-sm btn-locked';
+            } else {
+              btnEl.textContent = 'Join Club';
+              btnEl.className = 'btn btn-sm btn-sky';
+            }
+          }
+        }
+      }
+
+      window.joinClub = function(clubName) {
+        var activeClub = getActiveClub();
+        if (activeClub === clubName) {
+          if (confirm('You are currently in ' + clubName + '. Do you want to leave ' + clubName + ' so you can switch to another club?')) {
+            localStorage.removeItem('moonlitActiveClub');
+            renderClubCounts();
+          }
+          return;
+        }
+        if (activeClub !== '' && activeClub !== clubName) {
+          alert('You already joined ' + activeClub + '! Click "Leave Club" on ' + activeClub + ' first if you want to switch.');
+          return;
+        }
+        localStorage.setItem('moonlitActiveClub', clubName);
+        renderClubCounts();
+        alert('Welcome to ' + clubName + '! You are now an official member.');
+      };
+
+      /* Event Modal Details */
+      var eventDetails = {
+        'pet-feature': {
+          title: 'Starlight Pet Feature Competition (Ends Jan 10)',
+          desc: 'Crochet the animal of the club you belong to and post it in the club! Winners earn 100 Moonbeams.',
+          result: '<strong>Competition Status &amp; Results:</strong> Entries close on January 10. Official winner results will be posted right here once judging finishes!'
+        },
+        'stitch-along': {
+          title: 'Winter Charm Stitch-Along (Jan 3 · 6:00 PM)',
+          desc: 'Join our live interactive stitch-along workshop on January 3 at 6:00 PM! Craft a winter bag charm together and earn +150 Moonbeams.',
+          result: '<strong>Workshop Perk:</strong> All participants receive +150 Moonbeams added to their Moonlit Stitches account.'
+        }
+      };
+
+      window.openEventModal = function(eventKey) {
+        var ev = eventDetails[eventKey];
+        if (!ev) return;
+        document.getElementById('modalTitle').textContent = ev.title;
+        document.getElementById('modalDesc').textContent = ev.desc;
+        var resultBox = document.getElementById('modalResult');
+        resultBox.innerHTML = ev.result;
+        resultBox.style.display = 'block';
+        document.getElementById('infoModal').classList.add('open');
+      };
+
+      window.closeModal = function(e) {
+        if (e.target.id === 'infoModal') {
+          document.getElementById('infoModal').classList.remove('open');
+        }s
+      };
+
+      updateNavCartBadge();
+      renderClubCounts();
+    });
+  </script>
+
+</body>
+</html>
